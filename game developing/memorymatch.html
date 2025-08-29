@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Memory Match Game</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #282c34;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    #game-board {
+      display: grid;
+      grid-template-columns: repeat(4, 100px);
+      grid-gap: 15px;
+      margin-bottom: 20px;
+    }
+    .card {
+      width: 100px;
+      height: 100px;
+      background: #444;
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+      perspective: 600px;
+      user-select: none;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+      cursor: default;
+    }
+    .card-front,
+    .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 50px;
+    }
+    .card-front {
+      background: #61dafb;
+      color: #282c34;
+      transform: rotateY(180deg);
+    }
+    .card-back {
+      background: #444;
+      border: 2px solid #61dafb;
+      color: #61dafb;
+    }
+    #status {
+      font-size: 18px;
+    }
+    #reset-btn {
+      padding: 10px 20px;
+      background: #61dafb;
+      color: #282c34;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background-color 0.3s ease;
+    }
+    #reset-btn:hover {
+      background: #21a1f1;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Memory Match Game</h1>
+
+  <div id="game-board"></div>
+
+  <div id="status">Pairs found: 0 / 8</div>
+  <button id="reset-btn">Reset Game</button>
+
+  <script>
+    const symbols = ['🍎','🍌','🍇','🍒','🍉','🥝','🍍','🍑'];
+    let cardsArray = [];
+    let flippedCards = [];
+    let matchedPairs = 0;
+
+    const board = document.getElementById('game-board');
+    const status = document.getElementById('status');
+    const resetBtn = document.getElementById('reset-btn');
+
+    function shuffle(array) {
+      for(let i = array.length -1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function createCards() {
+      cardsArray = [];
+      matchedPairs = 0;
+      status.textContent = `Pairs found: ${matchedPairs} / ${symbols.length}`;
+
+      // Duplicate symbols for pairs and shuffle
+      const doubled = symbols.concat(symbols);
+      const shuffled = shuffle(doubled);
+
+      board.innerHTML = '';
+
+      shuffled.forEach((symbol, index) => {
+        const card = document.createElement('div');
+        card.classList.add('card');
+        card.dataset.symbol = symbol;
+
+        card.innerHTML = `
+          <div class="card-inner">
+            <div class="card-front">${symbol}</div>
+            <div class="card-back">?</div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => flipCard(card));
+        board.appendChild(card);
+
+        cardsArray.push(card);
+      });
+    }
+
+    function flipCard(card) {
+      if (
+        flippedCards.length === 2 ||
+        ca

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Snake Game</title>
+  <style>
+    body {
+      background: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      flex-direction: column;
+      user-select: none;
+    }
+    canvas {
+      background: #000;
+      border: 2px solid #0f0;
+      display: block;
+      margin-bottom: 20px;
+    }
+    #score {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    #instructions {
+      font-size: 16px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="score">Score: 0</div>
+  <canvas id="gameCanvas" width="400" height="400"></canvas>
+  <div id="instructions">Use arrow keys to move the snake</div>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const box = 20; // size of one segment
+    const canvasSize = 400;
